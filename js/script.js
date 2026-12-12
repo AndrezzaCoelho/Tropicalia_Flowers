@@ -83,3 +83,43 @@ function atualizarCarrinho() {
         </div>
     `).join('') : "<p>Seu carrinho está vazio.</p>";
 }
+
+// Ano dinâmico no rodapé
+const anoEl = document.getElementById('ano-atual');
+if (anoEl) anoEl.textContent = new Date().getFullYear();
+
+// Busca de flores pelo nome (filtra os cards da página)
+function buscarFlores() {
+    const termo = document.getElementById('searchInput').value.trim().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    let encontrados = 0;
+    document.querySelectorAll('.product-card').forEach(card => {
+        const nome = card.querySelector('h3').textContent.toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const mostra = !termo || nome.includes(termo);
+        card.style.display = mostra ? '' : 'none';
+        if (mostra) encontrados++;
+    });
+    document.querySelectorAll('.products').forEach(secao => {
+        const visiveis = [...secao.querySelectorAll('.product-card')]
+            .some(c => c.style.display !== 'none');
+        secao.style.display = visiveis ? '' : 'none';
+    });
+    let aviso = document.getElementById('busca-aviso');
+    if (!aviso) {
+        aviso = document.createElement('p');
+        aviso.id = 'busca-aviso';
+        aviso.style.cssText = 'text-align:center;padding:24px;font-size:1.1rem;color:#333;';
+        document.querySelector('main').appendChild(aviso);
+    }
+    aviso.textContent = termo && encontrados === 0
+        ? `Nenhuma flor encontrada para "${termo}". Tente outro nome.`
+        : '';
+}
+const searchButton = document.getElementById('searchButton');
+const searchInput = document.getElementById('searchInput');
+if (searchButton && searchInput) {
+    searchButton.addEventListener('click', buscarFlores);
+    searchInput.addEventListener('input', buscarFlores);
+    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') buscarFlores(); });
+}
