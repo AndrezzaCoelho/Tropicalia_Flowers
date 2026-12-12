@@ -19,7 +19,7 @@ function entrar() {
 
     if (usuarioEncontrado) {
         alert(`Bem-vindo(a), ${username}!`);
-        window.location.href = "../pagina-principal/index.html"; // Redireciona para a página principal
+        window.location.href = "../../../index.html"; // Redireciona para a página principal
     } else {
         alert("Usuário ou senha inválidos. Tente novamente.");
     }
